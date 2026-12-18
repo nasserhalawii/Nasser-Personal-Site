@@ -62,6 +62,14 @@ a{color:#2F6FE0}a:hover{color:#1C4FB0}
   .hobby:hover .emo{animation:bounce .7s ease}
 }
 @media (max-width:700px){.snap{max-width:100%}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{background:#FFFFFF;border-radius:8px;padding:24px 22px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--c,#2F5FD8)}
+.stat .k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c,#2F5FD8)}
+.stat b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#101725;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:#5A6372}
+@media (prefers-reduced-motion: no-preference){.stat{transition:transform .25s ease, box-shadow .25s ease}.stat:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(0,0,0,.6)}}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.stat b{font-size:32px}.stat{padding:20px 16px}}
 </style>
 </head>
 <body>
@@ -92,6 +100,14 @@ a{color:#2F6FE0}a:hover{color:#1C4FB0}
   </div>
 </section>
 
+<!-- STATS STRIP -->
+<div class="stats reveal" role="list" aria-label="Highlights">
+  <div class="stat" role="listitem"><p class="k" style="margin:0">Business</p><b data-count="150" data-prefix="$" data-suffix="K+">$150K+</b><span>in sales over two summers</span></div>
+  <div class="stat" role="listitem"><p class="k" style="margin:0">Clients</p><b data-count="450" data-suffix="+">450+</b><span>served across the GTA</span></div>
+  <div class="stat" role="listitem" style="--c:#C8901A"><p class="k" style="margin:0">Newsletter</p><b data-count="100" data-suffix="+">100+</b><span>weekly <i>After the Bell</i> readers</span></div>
+  <div class="stat" role="listitem" style="--c:#1F9D5C"><p class="k" style="margin:0">Streak</p><b data-count="52" data-suffix="+">52+</b><span>Fridays in a row, never missed</span></div>
+</div>
+
 <!-- DIVIDER -->
 <div class="reveal" style="display: flex; align-items: center; gap: 18px; padding: 28px 0 4px">
   <span style="flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35))"></span>
@@ -101,16 +117,6 @@ a{color:#2F6FE0}a:hover{color:#1C4FB0}
 
 <!-- BLOCK 2: THE BUSINESS -->
 <section class="reveal" style="background: #FFFFFF; border-radius: 8px; padding: 44px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
-  <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
-    <div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 14px; border-bottom: 1px solid #E3E8F0">
-      <b style="font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: #101725; line-height: 1; font-variant-numeric: tabular-nums" data-count="150000" data-prefix="$" data-suffix="+">$150,000+</b>
-      <span style="font-size: 14px; color: #5A6372">in sales over two summers</span>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <b style="font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: #101725; line-height: 1; font-variant-numeric: tabular-nums" data-count="450" data-suffix="+">450+</b>
-      <span style="font-size: 14px; color: #5A6372">clients across the GTA</span>
-    </div>
-  </div>
   <div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
     <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #2F5FD8">My business</p>
     <h2 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #101725">Built from the doorstep up</h2>
