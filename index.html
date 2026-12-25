@@ -18,253 +18,453 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
 <style>
-html,body{margin:0;min-height:100%;background:#040A15}
+:root{color-scheme:dark;--display:'Bricolage Grotesque',Inter,sans-serif;
+  --t1:#FFFFFF;--t2:#DCE4F0;--t3:#A9BBD8;--acc:#8FB4F5;--gold:#F2BE45;--line:rgba(255,255,255,.16);--tile:rgba(255,255,255,.05)}
+*{box-sizing:border-box;min-width:0}
+html{background:#040A15;scroll-padding-top:84px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--t2);overflow-x:clip}
 img{max-width:100%}
+.page{min-height:100vh;background:linear-gradient(165deg,#040A15 0%,#0A2247 50%,#0B4FBF 100%)}
+.wrap{max-width:1140px;margin:0 auto;padding:100px 20px 72px;display:flex;flex-direction:column;gap:76px}
+.scr{display:flex;flex-direction:column;gap:32px}
+#intro{gap:40px}
+.mono{font-family:'JetBrains Mono',monospace}
 
-body{margin:0}
-a{color:#2F6FE0}a:hover{color:#1C4FB0}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: no-preference){
-  .intro{animation:fadein .9s cubic-bezier(.2,.7,.2,1) both}
-  @supports (animation-timeline: view()){
-    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
-  }
-  .photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .photo:hover img{transform:scale(1.04)}
-  .pill{transition:transform .2s ease, box-shadow .2s ease}
-  .pill:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(10,40,110,.6)}
-}
+/* shared titles */
+h2{margin:0;font-family:var(--display);font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--t1)}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.div{display:flex;align-items:center;gap:18px;padding:0 0 4px}
+.div i{flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35))}
+.div i:last-child{background:linear-gradient(90deg,rgba(255,255,255,.35),transparent)}
+.div p{margin:0;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#CFDBF2;white-space:nowrap}
 
-@media (max-width:700px){
-  [style*="repeat(3"],[style*="repeat(2"]{grid-template-columns:1fr !important}
-  [style*="span 7"],[style*="span 5"]{grid-column:span 12 !important}
-  [style*="span 5"]{aspect-ratio:4/3}
-  h1{white-space:normal !important;font-size:36px !important}
-  section{padding-left:22px !important;padding-right:22px !important}
-}
-.snap{margin:0;background:#FFFFFF;padding:10px 10px 0;border-radius:6px;box-shadow:0 22px 44px -20px rgba(0,0,0,.75);rotate:var(--r);flex:1 1 300px;max-width:440px;box-sizing:border-box}
+/* intro */
+h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(58px,12.5vw,164px);line-height:.92;letter-spacing:-.035em;color:var(--t1)}
+.hero{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
+.hero .ph{flex:0 1 300px;display:flex}
+.hero .ph img{width:100%;min-height:340px;max-height:440px;object-fit:cover;object-position:top;display:block;border-radius:28px}
+.hero .tx{flex:2 1 400px;padding:8px 0;display:flex;flex-direction:column;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.role{margin:0;font-size:15px;font-weight:600;color:var(--acc)}
+.loc{margin:0;font-size:14px;color:var(--t3)}
+.bio{margin:0;font-size:15px;line-height:1.7;max-width:48ch}
+.mail{margin:0;font-size:14px;color:var(--t1)}
+.hero .cn{flex:1 1 230px;padding:8px 0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.cn h2{margin:0 0 6px;font-size:19px}
+.rlink{margin-top:6px;font-size:13px;font-weight:500;color:var(--t2);text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #9CC4FF;outline-offset:3px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.stat{padding:18px 0 0;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line)}
+.stat .k{margin:0;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.stat.nl .k{color:var(--gold)}.stat.sk .k{color:#3CC47C}
+.stat b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--t1);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--t3)}
+
+/* business */
+.biz{display:flex;flex-direction:column;gap:12px}
+.biz p.body{margin:0;font-size:16px;line-height:1.75;max-width:68ch}
+.band{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.photo{margin:0;position:relative;overflow:hidden;border-radius:28px}
+.photo:first-child{grid-column:span 7;aspect-ratio:4/3}
+.photo:last-child{grid-column:span 5}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{position:absolute;left:16px;bottom:16px;background:rgba(8,18,38,.72);color:#FFFFFF;font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px}
+
+/* newsletter */
+.atbs{--acc:var(--gold);display:flex;flex-wrap:wrap;align-items:center;gap:32px;color:#E8EEF8}
+.logo{flex:0 0 120px;height:120px;border-radius:22px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -14px rgba(242,190,69,.55)}
+.logo img{width:92px;height:92px;display:block}
+.atbs .txt{flex:2 1 380px;display:flex;flex-direction:column;gap:14px}
+.atbs .txt p.body{margin:0;font-size:15px;line-height:1.7;color:var(--t2);max-width:54ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.term{box-sizing:content-box;flex:1 1 220px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:2;background:#07101F;border:1px solid var(--line);border-radius:20px;padding:18px 22px;color:var(--t3)}
+.term .w{color:var(--t1)}.term .g{color:var(--gold)}.term .gr{color:#3CC47C}
+
+/* life */
+.life{display:flex;flex-direction:column;gap:28px;color:#E8EEF8}
+.lhead{display:flex;flex-direction:column;gap:6px}
+.lrow{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.lcol{flex:1 1 360px;display:flex;flex-direction:column;gap:22px}
+.hobbies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hobby{border:1px solid var(--line);border-radius:20px;background:var(--tile);padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.emo{font-size:40px;line-height:1;display:inline-block}
+.hobby b{font-size:15px;color:var(--t1)}
+.hobby span:last-child{font-size:12px;color:var(--t3)}
+.life p.body{margin:0;font-size:16px;line-height:1.7;color:var(--t2);max-width:46ch}
+.wcol{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.wheel{position:relative;width:280px;height:280px;flex:none}
+.wheel .disc{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 6px var(--tile);
+  background:conic-gradient(#0B1F5C 0deg 97.5deg,#1E46C4 97.5deg 187.5deg,#F2BE45 187.5deg 240deg,#3E7BEA 240deg 270deg,#6FA3F2 270deg 315deg,#A9C8F8 315deg 360deg)}
+.wheel span{position:absolute;transform:translate(-50%,-50%);line-height:1;display:block}
+.wcap{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.snaps{display:flex;flex-wrap:wrap;justify-content:center;gap:32px;padding:12px 0 8px}
+.snap{margin:0;background:#FFFFFF;padding:10px 10px 0;border-radius:6px;box-shadow:0 22px 44px -20px rgba(0,0,0,.75);rotate:var(--r);flex:1 1 300px;max-width:440px}
 .snap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
 .snap figcaption{font-size:14px;font-weight:600;color:#101725;text-align:center;padding:12px 0 14px}
+
+/* contact */
+.foot{padding:36px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line)}
+.foot p{margin:4px 0 0;font-size:14px;color:var(--t3);overflow-wrap:anywhere}
+
+/* floating menu */
+.fnav{display:flex;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;gap:2px;padding:4px;border-radius:999px;background:rgba(8,18,38,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.fnav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;color:#CFDBF2;text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap;transition:background-color .3s,color .3s}
+.fnav a.on{background:rgba(255,255,255,.16);color:#FFFFFF}
+
+/* buttons: a dot grows to fill the button, the label comes back with an arrow
+   --b button, --bd outline, --bt text, --dot dot and fill, --ft text on the fill, --hb outline when filled */
+.hb{--b:#FFFFFF;--bd:#D3DCEA;--bt:#101725;--dot:#2F5FD8;--ft:#FFFFFF;
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;min-height:46px;padding:0 24px 0 40px;border-radius:999px;background:var(--b);color:var(--bt);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.hb.li{--dot:#0A66C2}
+.hb.solid{--b:#2F5FD8;--bd:rgba(255,255,255,.55);--bt:#FFFFFF;--dot:#FFFFFF;--ft:#2650B8;--hb:var(--bd)}
+.hb.goldb{--b:#F2BE45;--bd:#F2BE45;--bt:#0D1B33;--dot:#0D1B33;--ft:#F2BE45;--hb:var(--bd)}
+.hb.ghost{--b:transparent;--bd:rgba(255,255,255,.28);--bt:#E8EEF8;--dot:#F2BE45;--ft:#0D1B33}
+.hb.strava{--b:#FC4C02;--bd:#FC4C02;--bt:#FFFFFF;--dot:#FFFFFF;--ft:#B93800;--hb:var(--bd);align-self:flex-start}
+.email-btn{min-width:154px}
+.hb::after{content:"";position:absolute;inset:0;z-index:3;border:1px solid var(--bd);border-radius:inherit;pointer-events:none}
+.hb-fill{position:absolute;inset:0;z-index:0;border-radius:inherit;background:var(--dot);clip-path:circle(4px at 23px 50%)}
+.hb-t{position:relative;z-index:1}
+.hb-in{display:flex;align-items:center;justify-content:center;gap:8px;position:absolute;inset:0;z-index:2;color:var(--ft);opacity:0;transform:translateX(44px);pointer-events:none}
+.hb-in svg{flex:none}
+@media (hover:hover){
+  .hb:hover::after{border-color:var(--hb,var(--dot))}
+  .hb:hover .hb-fill{clip-path:circle(150% at 23px 50%)}
+  .hb:hover .hb-t{opacity:0;transform:translateX(44px)}
+  .hb:hover .hb-in{opacity:1;transform:none}
+}
+.hb:focus-visible::after{border-color:var(--hb,var(--dot))}
+.hb:focus-visible .hb-fill{clip-path:circle(150% at 23px 50%)}
+.hb:focus-visible .hb-t{opacity:0;transform:translateX(44px)}
+.hb:focus-visible .hb-in{opacity:1;transform:none}
+@media (hover:none){.hb:active{transform:scale(.97);filter:brightness(.92)}}
+
+/* motion (skipped when the visitor asks for reduced motion) */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes snapin{from{opacity:0;translate:0 50px}to{opacity:1;translate:0 0}}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-10px) rotate(-8deg)}55%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(4deg)}}
-@media (prefers-reduced-motion: no-preference){
-  .snap{transition:rotate .5s cubic-bezier(.2,.7,.2,1), scale .5s cubic-bezier(.2,.7,.2,1)}
-  .snap:hover{rotate:0deg;scale:1.03}
-  @supports (animation-timeline: view()){
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .intro{animation:fadein .9s cubic-bezier(.2,.7,.2,1) both}
+  @supports (animation-timeline:view()){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
     .snap{animation:snapin linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
     .snap:nth-child(2){animation-range:entry 10% entry 70%}
   }
-  .hobby{transition:transform .25s ease, border-color .25s ease}
-  .hobby:hover{transform:translateY(-3px);border-color:#4A6CA8 !important}
+  .photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .photo:hover img{transform:scale(1.04)}
+  .snap{transition:rotate .5s cubic-bezier(.2,.7,.2,1),scale .5s cubic-bezier(.2,.7,.2,1)}
+  .snap:hover{rotate:0deg;scale:1.03}
+  .hobby:hover{transform:translateY(-3px);border-color:#4A6CA8}
   .hobby:hover .emo{animation:bounce .7s ease}
+  .stat{transition:transform .25s ease}
+  .stat:hover{transform:translateY(-3px)}
+  .hb{transition:transform .15s ease,filter .15s ease}
+  .hb::after{transition:border-color .3s ease .15s}
+  .hb-fill{transition:clip-path .5s cubic-bezier(.3,.6,.2,1)}
+  .hb-t{transition:opacity .14s ease,transform .3s ease}
+  .hb-in{transition:opacity .12s ease,transform .3s cubic-bezier(.2,.7,.2,1)}
+  .hb:focus-visible .hb-in{transition:opacity .22s ease .16s,transform .4s cubic-bezier(.2,.7,.2,1) .1s}
 }
-@media (max-width:700px){.snap{max-width:100%}}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.stat{background:#FFFFFF;border-radius:8px;padding:24px 22px;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--c,#2F5FD8)}
-.stat .k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c,#2F5FD8)}
-.stat b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#101725;font-variant-numeric:tabular-nums}
-.stat span{font-size:14px;color:#5A6372}
-@media (prefers-reduced-motion: no-preference){.stat{transition:transform .25s ease, box-shadow .25s ease}.stat:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){.hb:hover .hb-in{transition:opacity .22s ease .16s,transform .4s cubic-bezier(.2,.7,.2,1) .1s}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* computers: one section per screen (the script below moves between them).
+   min-height, never height: a section that needs more room simply grows */
+@media (min-width:901px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html{scroll-padding-top:0}
+  .wrap{gap:0;padding-top:0;padding-bottom:0}
+  .scr,#intro{min-height:100vh;min-height:100svh;justify-content:center;padding:78px 0 24px;gap:clamp(16px,3.2svh,32px)}
+  .div{padding:0}
+
+  h1{font-size:clamp(56px,min(12.2vw,18svh),156px)}
+  .hero .ph{flex:0 0 auto}
+  .hero .ph img{width:auto;min-height:0;height:clamp(250px,calc(100svh - 440px),440px);aspect-ratio:314/463}
+  .hero .tx{padding:24px 0;gap:12px;flex-basis:380px}
+  .hero .cn{padding:24px 0}
+  .bio{max-width:56ch}
+  .stat{padding:14px 0}
+
+  .band{height:clamp(260px,calc(100svh - 440px),470px);grid-template-rows:minmax(0,1fr)}
+  .photo:first-child{aspect-ratio:auto}
+  .photo:first-child img{object-position:50% 62%}
+
+  .logo{flex-basis:176px;height:176px;border-radius:32px}
+  .logo img{width:134px;height:134px}
+  .atbs{gap:44px}
+  .atbs h2{font-size:clamp(38px,4.6vw,56px);line-height:1.05}
+  .atbs .txt{gap:18px}
+  .atbs .txt p.body{font-size:17px}
+
+  .life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"head wheel" "col wheel" "col snaps";grid-template-rows:auto auto 1fr;gap:18px 48px;align-items:start}
+  .lhead{grid-area:head}
+  .lrow{display:contents}
+  .lcol{grid-area:col;gap:18px}
+  .wcol{grid-area:wheel;gap:8px}
+  .wheel{transform:scale(.76);margin:-33px}
+  .snaps{grid-area:snaps;flex-wrap:nowrap;gap:24px;padding:6px 0 0}
+  .snap{flex:1 1 0;max-width:290px;padding:8px 8px 0}
+  .snap figcaption{font-size:13px;padding:8px 0 10px}
+
+  .foot{border-top:0;padding:0;gap:32px}
+  .foot h2{font-size:clamp(56px,8vw,104px);line-height:1}
+  .foot p{font-size:17px;margin-top:14px}
+}
+@media (min-width:901px) and (max-height:740px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hobby{padding:12px 8px;gap:5px}
+  .hobby .emo{font-size:30px}
+  .life p.body{font-size:15px;line-height:1.6;max-width:52ch}
+  .wheel{transform:scale(.66);margin:-47px}
+  .snap{max-width:236px}
+  .biz p.body{font-size:15px;line-height:1.65;max-width:84ch}
+  .band{height:clamp(230px,calc(100svh - 400px),470px)}
+  .bio{line-height:1.6}
+}
+
+/* tablets and phones */
 @media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.stat b{font-size:32px}.stat{padding:20px 16px}}
+@media (max-width:700px){
+  .wrap{gap:60px}
+  .band,.hobbies{grid-template-columns:minmax(0,1fr)}
+  .photo:first-child,.photo:last-child{grid-column:span 12}
+  .photo:last-child{aspect-ratio:4/3}
+  .hero .ph{flex-basis:100%}
+  .hero .tx,.hero .cn{padding:0}
+  .snap{max-width:100%}
+  .fnav a{padding:0 11px}
+}
+@media (max-width:420px){.stat b{font-size:32px}.stat{padding:16px 0 0}}
 </style>
 </head>
 <body>
-<div style="min-height: 100%; box-sizing: border-box; background: linear-gradient(165deg, #040A15 0%, #0A2247 50%, #0B4FBF 100%); font-family: Inter, system-ui, sans-serif; color: #141A24; padding: 56px 20px 72px">
-<div style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div class="page">
+<div class="wrap">
 
-<!-- BLOCK 1: HERO -->
-<section class="intro" style="background: #FFFFFF; border-radius: 8px; display: flex; flex-wrap: wrap; overflow: hidden">
-  <div style="flex: 1 1 260px; padding: 8px; box-sizing: border-box; display: flex">
-    <img src="headshot.jpg" alt="Headshot of Nasser Halawi" style="width: 100%; min-height: 360px; max-height: 440px; object-fit: cover; object-position: top; display: block; border-radius: 4px">
-  </div>
-  <div style="flex: 2 1 400px; padding: 52px 44px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; background: linear-gradient(120deg, #FFFFFF 55%, #E3E9F3 100%)">
-    <h1 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: #101725; white-space: nowrap">Nasser Halawi</h1>
-    <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center">
-      <p style="margin: 0; font-size: 15px; font-weight: 600; color: #2F5FD8">BCom Candidate | Rotman Commerce 2028</p>
-      <p style="margin: 0; font-size: 14px; color: #5A6372">📍 Toronto, ON</p>
-    </div>
-    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3A4250; max-width: 48ch">I'm a finance student at Rotman Commerce, most interested in capital markets and wealth management. Outside of class I run my own window-cleaning business and write <i>After the Bell</i>, a weekly markets newsletter. I care a lot about attitude and energy, and I try to get a little better every day by staying disciplined, learning by doing, and playing the long game.</p>
-    <p style="margin: 0; font-size: 14px; color: #101725; font-family: 'JetBrains Mono', monospace">📩 nasser.halawi@mail.utoronto.ca</p>
-  </div>
-  <div style="flex: 1 1 230px; box-sizing: border-box; padding: 52px 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px; background: linear-gradient(165deg, #E3E9F3 0%, #A9C3EE 100%); border-left: 1px solid #CDD7E6">
-    <h2 style="margin: 0 0 6px; font-size: 19px; font-weight: 600; color: #101725">Let's connect</h2>
-    <a href="mailto:nasser.halawi@mail.utoronto.ca" class="pill email-btn" style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 999px; background: #FFFFFF; color: #101725; text-decoration: none; font-size: 14px; font-weight: 500; border: 1px solid #D3DCEA">
-      <span style="width: 28px; height: 28px; border-radius: 50%; background: #2F5FD8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px" aria-hidden="true">✉</span><span class="lbl">Email me</span></a>
-    <a href="https://www.linkedin.com/in/nasserhalawi/" target="_blank" rel="noopener" class="pill" style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 999px; background: #FFFFFF; color: #101725; text-decoration: none; font-size: 14px; font-weight: 500; border: 1px solid #D3DCEA">
-      <span style="width: 28px; height: 28px; border-radius: 50%; background: #0A66C2; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></span>LinkedIn</a>
-    <a href="resume.pdf" target="_blank" rel="noopener" style="margin-top: 6px; font-size: 13px; font-weight: 500; color: #2B3A57; text-decoration: underline; text-underline-offset: 3px">View my resume →</a>
-  </div>
-</section>
-
-<!-- STATS STRIP -->
-<div class="stats reveal" role="list" aria-label="Highlights">
-  <div class="stat" role="listitem"><p class="k" style="margin:0">Business</p><b data-count="150" data-prefix="$" data-suffix="K+">$150K+</b><span>in sales over two summers</span></div>
-  <div class="stat" role="listitem"><p class="k" style="margin:0">Clients</p><b data-count="450" data-suffix="+">450+</b><span>served across the GTA</span></div>
-  <div class="stat" role="listitem" style="--c:#C8901A"><p class="k" style="margin:0">Newsletter</p><b data-count="100" data-suffix="+">100+</b><span>weekly <i>After the Bell</i> readers</span></div>
-  <div class="stat" role="listitem" style="--c:#1F9D5C"><p class="k" style="margin:0">Streak</p><b data-count="52" data-suffix="+">52+</b><span>Fridays in a row, never missed</span></div>
-</div>
-
-<!-- DIVIDER -->
-<div class="reveal" style="display: flex; align-items: center; gap: 18px; padding: 28px 0 4px">
-  <span style="flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35))"></span>
-  <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #CFDBF2; white-space: nowrap">What I've built</p>
-  <span style="flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.35), transparent)"></span>
-</div>
-
-<!-- BLOCK 2: THE BUSINESS -->
-<section class="reveal" style="background: #FFFFFF; border-radius: 8px; padding: 44px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
-  <div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
-    <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #2F5FD8">My business</p>
-    <h2 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #101725">Built from the doorstep up</h2>
-    <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #3A4250">Most of what I know about business I learned on the doorstep. Over two summers I built a window-cleaning business to $150K+ in revenue, knocking doors, hiring a team, and keeping 450+ clients happy.</p>
-    <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #3A4250">I ran every part of it myself: selling, scheduling, payroll, and the phone calls when a job didn't go to plan. It taught me more about people, pressure and showing up every day than any class has.</p>
-  </div>
-</section>
-
-<!-- PHOTO BAND -->
-<div class="reveal" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px">
-  <figure class="photo" style="grid-column: span 7; margin: 0; position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 4 / 3">
-    <img src="crew.jpg" alt="Nasser and a crew member in front of a client's home" style="width: 100%; height: 100%; object-fit: cover; display: block">
-    <figcaption style="position: absolute; left: 16px; bottom: 16px; background: rgba(8,18,38,0.72); color: #FFFFFF; font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 999px">A crew, on the job</figcaption>
-  </figure>
-  <figure class="photo" style="grid-column: span 5; margin: 0; position: relative; overflow: hidden; border-radius: 8px">
-    <img src="doors.jpg" alt="Walking up to a client's front door" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block">
-  </figure>
-</div>
-
-<!-- DIVIDER -->
-<div class="reveal" style="display: flex; align-items: center; gap: 18px; padding: 28px 0 4px">
-  <span style="flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35))"></span>
-  <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #CFDBF2; white-space: nowrap">What I write</p>
-  <span style="flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.35), transparent)"></span>
-</div>
-
-<!-- BLOCK 3: AFTER THE BELL -->
-<section class="reveal" style="background: #0D1B33; border-radius: 8px; padding: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; color: #E8EEF8">
-  <div style="flex: 0 0 120px; height: 120px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px -14px rgba(242,190,69,0.55)"><img src="atb-bell.png" alt="After the Bell logo" style="width: 92px; height: 92px; display: block"></div>
-  <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
-    <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F2BE45">Finance newsletter</p>
-    <h2 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF">After the Bell</h2>
-    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #C3CEE0; max-width: 54ch">Every Friday at market close, I recap what moved markets that week in plain language. I co-founded it, write it, and run its socials. 100+ readers, and I haven't missed a Friday in over a year.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <a href="https://afterthebell.beehiiv.com/subscribe" target="_blank" rel="noopener" class="pill" style="padding: 12px 18px; border-radius: 999px; background: #F2BE45; color: #0D1B33; text-decoration: none; font-size: 14px; font-weight: 600">Read the latest issue →</a>
-      <a href="https://afterthebell.beehiiv.com/subscribe" target="_blank" rel="noopener" class="pill" style="padding: 12px 18px; border-radius: 999px; border: 1px solid #3A4E70; color: #E8EEF8; text-decoration: none; font-size: 14px; font-weight: 500">Subscribe</a>
-    </div>
-  </div>
-  <div style="flex: 1 1 220px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 2; background: #07101F; border: 1px solid #22355A; border-radius: 8px; padding: 18px 22px; color: #9FB0CC">
-    <div>MARKET CLOSE · <span style="color: #FFFFFF">4:00 PM ET</span></div>
-    <div>RELEASE · <span style="color: #F2BE45">EVERY FRIDAY</span></div>
-    <div>READERS · <span style="color: #FFFFFF">100+</span></div>
-    <div>STREAK · <span style="color: #3CC47C">52+ WEEKS</span></div>
-  </div>
-</section>
-
-<!-- DIVIDER -->
-<div class="reveal" style="display: flex; align-items: center; gap: 18px; padding: 28px 0 4px">
-  <span style="flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35))"></span>
-  <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #CFDBF2; white-space: nowrap">Life outside work</p>
-  <span style="flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.35), transparent)"></span>
-</div>
-
-<!-- BLOCK 4: OFF THE CLOCK -->
-<section class="reveal" style="background: #101A2B; border-radius: 8px; padding: 44px; display: flex; flex-direction: column; gap: 28px; color: #E8EEF8">
-  <div style="display: flex; flex-direction: column; gap: 6px">
-    <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8FB4F5">Beyond work</p>
-    <h2 style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF">Off the clock</h2>
-  </div>
-  <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
-    <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 22px; min-width: 0">
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
-        <div class="hobby" style="border: 1px solid #2B3A52; border-radius: 12px; background: #16233A; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-          <span class="emo" style="font-size: 40px; line-height: 1; display: inline-block">⚽</span>
-          <b style="font-size: 15px; color: #FFFFFF">Soccer</b>
-          <span style="font-size: 12px; color: #9FB0CC">Liverpool fan</span>
-        </div>
-        <div class="hobby" style="border: 1px solid #2B3A52; border-radius: 12px; background: #16233A; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-          <span class="emo" style="font-size: 40px; line-height: 1; display: inline-block">🏃‍♂️</span>
-          <b style="font-size: 15px; color: #FFFFFF">Running</b>
-          <span style="font-size: 12px; color: #9FB0CC">🏅 2026 marathon</span>
-        </div>
-        <div class="hobby" style="border: 1px solid #2B3A52; border-radius: 12px; background: #16233A; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
-          <span class="emo" style="font-size: 40px; line-height: 1; display: inline-block">⛳⛷️</span>
-          <b style="font-size: 15px; color: #FFFFFF">Golf &amp; Ski</b>
-          <span style="font-size: 12px; color: #9FB0CC">Seasonal hobbies</span>
-        </div>
+<!-- INTRO -->
+<div class="scr" id="intro">
+  <h1>Nasser Halawi</h1>
+  <section class="hero intro">
+    <div class="ph"><img src="headshot.jpg" alt="Headshot of Nasser Halawi"></div>
+    <div class="tx">
+      <div class="meta">
+        <p class="role">BCom Candidate | Rotman Commerce 2028</p>
+        <p class="loc">📍 Toronto, ON</p>
       </div>
-      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #DCE4F0; max-width: 46ch">Outside of school and work, I'd say I'm pretty full of life. I love being outside, whether that's playing soccer, going for a run, or golfing and skiing depending on the season. If it keeps me moving and outside, I'm in. Most of my best days are spent with friends and family doing something active, because I'm happiest when I'm busy.</p>
-      <a href="https://www.strava.com/athletes/174607584" target="_blank" rel="noopener" class="pill" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #FC4C02; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Check my Strava! 🏃‍♂️</a>
+      <p class="bio">I'm a finance student at Rotman Commerce, most interested in capital markets and wealth management. Outside of class I run my own window-cleaning business and write <i>After the Bell</i>, a weekly markets newsletter. I care a lot about attitude and energy, and I try to get a little better every day by staying disciplined, learning by doing, and playing the long game.</p>
+      <p class="mail mono">📩 nasser.halawi@mail.utoronto.ca</p>
     </div>
-    <div style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: center; gap: 14px; min-width: 0">
-      <div style="position: relative; width: 280px; height: 280px">
-        <div style="position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#0B1F5C 0deg 97.5deg, #1E46C4 97.5deg 187.5deg, #F2BE45 187.5deg 240deg, #3E7BEA 240deg 270deg, #6FA3F2 270deg 315deg, #A9C8F8 315deg 360deg); box-shadow: 0 0 0 6px #16233A"></div>
-        <span style="position: absolute; left: 206px; top: 82px; transform: translate(-50%, -50%); font-size: 32px; line-height: 1; display: block">😴</span>
-        <span style="position: absolute; left: 194px; top: 210px; transform: translate(-50%, -50%); font-size: 32px; line-height: 1; display: block">📚</span>
-        <span style="position: absolute; left: 91px; top: 213px; transform: translate(-50%, -50%); font-size: 30px; line-height: 1; display: block">💼</span>
-        <span style="position: absolute; left: 55px; top: 163px; transform: translate(-50%, -50%); font-size: 26px; line-height: 1; display: block">🏃‍♂️</span>
-        <span style="position: absolute; left: 59px; top: 106px; transform: translate(-50%, -50%); font-size: 28px; line-height: 1; display: block">👫</span>
-        <span style="position: absolute; left: 106px; top: 59px; transform: translate(-50%, -50%); font-size: 28px; line-height: 1; display: block">⚽</span>
+    <div class="cn">
+      <h2>Let's connect</h2>
+      <a href="mailto:nasser.halawi@mail.utoronto.ca" class="hb email-btn"><span class="hb-t lbl">Email me</span><span class="hb-fill" aria-hidden="true"></span><span class="hb-in" aria-hidden="true"><span class="lbl">Email me</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="https://www.linkedin.com/in/nasserhalawi/" target="_blank" rel="noopener" class="hb li"><span class="hb-t">LinkedIn</span><span class="hb-fill" aria-hidden="true"></span><span class="hb-in" aria-hidden="true"><span class="lbl">LinkedIn</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="rlink">View my resume →</a>
+    </div>
+  </section>
+
+  <div class="stats reveal" role="list" aria-label="Highlights">
+    <div class="stat" role="listitem"><p class="k">Business</p><b data-count="150" data-prefix="$" data-suffix="K+">$150K+</b><span>in sales over two summers</span></div>
+    <div class="stat" role="listitem"><p class="k">Clients</p><b data-count="450" data-suffix="+">450+</b><span>served across the GTA</span></div>
+    <div class="stat nl" role="listitem"><p class="k">Newsletter</p><b data-count="100" data-suffix="+">100+</b><span>weekly <i>After the Bell</i> readers</span></div>
+    <div class="stat sk" role="listitem"><p class="k">Streak</p><b data-count="52" data-suffix="+">52+</b><span>Fridays in a row, never missed</span></div>
+  </div>
+</div>
+
+<!-- BUSINESS -->
+<div class="scr" id="business">
+  <div class="div reveal"><i></i><p>What I've built</p><i></i></div>
+  <section class="biz reveal">
+    <p class="eyebrow">My business</p>
+    <h2>Built from the doorstep up</h2>
+    <p class="body">Most of what I know about business I learned on the doorstep. Over two summers I built a window-cleaning business to $150K+ in revenue, knocking doors, hiring a team, and keeping 450+ clients happy.</p>
+    <p class="body">I ran every part of it myself: selling, scheduling, payroll, and the phone calls when a job didn't go to plan. It taught me more about people, pressure and showing up every day than any class has.</p>
+  </section>
+  <div class="band reveal">
+    <figure class="photo"><img src="crew.jpg" alt="Nasser and a crew member in front of a client's home"><figcaption>A crew, on the job</figcaption></figure>
+    <figure class="photo"><img src="doors.jpg" alt="Walking up to a client's front door" style="object-position:50% 30%"></figure>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="scr" id="newsletter">
+  <div class="div reveal"><i></i><p>What I write</p><i></i></div>
+  <section class="atbs reveal">
+    <div class="logo"><img src="atb-bell.png" alt="After the Bell logo"></div>
+    <div class="txt">
+      <p class="eyebrow">Finance newsletter</p>
+      <h2>After the Bell</h2>
+      <p class="body">Every Friday at market close, I recap what moved markets that week in plain language. I co-founded it, write it, and run its socials. 100+ readers, and I haven't missed a Friday in over a year.</p>
+      <div class="btns">
+        <a href="https://afterthebell.beehiiv.com/subscribe" target="_blank" rel="noopener" class="hb goldb"><span class="hb-t">Read the latest issue</span><span class="hb-fill" aria-hidden="true"></span><span class="hb-in" aria-hidden="true"><span class="lbl">Read the latest issue</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a href="https://afterthebell.beehiiv.com/subscribe" target="_blank" rel="noopener" class="hb ghost"><span class="hb-t">Subscribe</span><span class="hb-fill" aria-hidden="true"></span><span class="hb-in" aria-hidden="true"><span class="lbl">Subscribe</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
-      <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9FB0CC">24 hours with me</p>
     </div>
-  </div>
-  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding: 12px 0 8px">
-    <figure class="snap" style="--r: -3deg">
-      <img src="soccer.jpg" alt="Nasser with his soccer team before a game">
-      <figcaption>Game day with the team ⚽</figcaption>
-    </figure>
-    <figure class="snap" style="--r: 2.5deg">
-      <img src="marathon.jpg" alt="Nasser running his first marathon" style="object-position: 50% 35%">
-      <figcaption>Marathon day, 2026 🏅</figcaption>
-    </figure>
-  </div>
-</section>
+    <div class="term">
+      <div>MARKET CLOSE · <span class="w">4:00 PM ET</span></div>
+      <div>RELEASE · <span class="g">EVERY FRIDAY</span></div>
+      <div>READERS · <span class="w">100+</span></div>
+      <div>STREAK · <span class="gr">52+ WEEKS</span></div>
+    </div>
+  </section>
+</div>
 
-<!-- BLOCK 5: FOOTER -->
-<section class="reveal" style="background: #FFFFFF; border-radius: 8px; padding: 32px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-  <div style="display: flex; flex-direction: column; gap: 4px">
-    <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #101725">Let's talk.</h2>
-    <p style="margin: 0; font-size: 14px; color: #5A6372; font-family: 'JetBrains Mono', monospace">nasser.halawi@mail.utoronto.ca</p>
+<!-- LIFE -->
+<div class="scr" id="life">
+  <div class="div reveal"><i></i><p>Life outside work</p><i></i></div>
+  <section class="life reveal">
+    <div class="lhead">
+      <p class="eyebrow">Beyond work</p>
+      <h2>Off the clock</h2>
+    </div>
+    <div class="lrow">
+      <div class="lcol">
+        <div class="hobbies">
+          <div class="hobby"><span class="emo">⚽</span><b>Soccer</b><span>Liverpool fan</span></div>
+          <div class="hobby"><span class="emo">🏃‍♂️</span><b>Running</b><span>🏅 2026 marathon</span></div>
+          <div class="hobby"><span class="emo">⛳⛷️</span><b>Golf &amp; Ski</b><span>Seasonal hobbies</span></div>
+        </div>
+        <p class="body">Outside of school and work, I'd say I'm pretty full of life. I love being outside, whether that's playing soccer, going for a run, or golfing and skiing depending on the season. If it keeps me moving and outside, I'm in. Most of my best days are spent with friends and family doing something active, because I'm happiest when I'm busy.</p>
+        <a href="https://www.strava.com/athletes/174607584" target="_blank" rel="noopener" class="hb strava"><span class="hb-t">Check my Strava! 🏃‍♂️</span><span class="hb-fill" aria-hidden="true"></span><span class="hb-in" aria-hidden="true"><span class="lbl">Check my Strava!</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+      <div class="wcol">
+        <div class="wheel">
+          <div class="disc"></div>
+          <span style="left:206px;top:82px;font-size:32px">😴</span>
+          <span style="left:194px;top:210px;font-size:32px">📚</span>
+          <span style="left:91px;top:213px;font-size:30px">💼</span>
+          <span style="left:55px;top:163px;font-size:26px">🏃‍♂️</span>
+          <span style="left:59px;top:106px;font-size:28px">👫</span>
+          <span style="left:106px;top:59px;font-size:28px">⚽</span>
+        </div>
+        <p class="wcap">24 hours with me</p>
+      </div>
+    </div>
+    <div class="snaps">
+      <figure class="snap" style="--r:-3deg"><img src="soccer.jpg" alt="Nasser with his soccer team before a game"><figcaption>Game day with the team ⚽</figcaption></figure>
+      <figure class="snap" style="--r:2.5deg"><img src="marathon.jpg" alt="Nasser running his first marathon" style="object-position:50% 35%"><figcaption>Marathon day, 2026 🏅</figcaption></figure>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="scr" id="contact">
+<section class="foot reveal">
+  <div>
+    <h2>Let's talk.</h2>
+    <p class="mono">nasser.halawi@mail.utoronto.ca</p>
   </div>
-  <div style="display: flex; flex-wrap: wrap; gap: 12px">
-    <a href="mailto:nasser.halawi@mail.utoronto.ca" class="pill email-btn" style="padding: 12px 20px; border-radius: 999px; background: #2F5FD8; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 500"><span class="lbl">Email me</span></a>
-    <a href="https://www.linkedin.com/in/nasserhalawi/" target="_blank" rel="noopener" class="pill" style="padding: 12px 20px; border-radius: 999px; border: 1px solid #C9D3E2; color: #101725; text-decoration: none; font-size: 14px; font-weight: 500">LinkedIn</a>
+  <div class="btns">
+    <a href="mailto:nasser.halawi@mail.utoronto.ca" class="hb solid email-btn"><span class="hb-t lbl">Email me</span><span class="hb-fill" aria-hidden="true"></span><span class="hb-in" aria-hidden="true"><span class="lbl">Email me</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a href="https://www.linkedin.com/in/nasserhalawi/" target="_blank" rel="noopener" class="hb li"><span class="hb-t">LinkedIn</span><span class="hb-fill" aria-hidden="true"></span><span class="hb-in" aria-hidden="true"><span class="lbl">LinkedIn</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </section>
+</div>
 
 </div>
 </div>
+
+<nav class="fnav" aria-label="Sections">
+  <a href="#intro">Intro</a><a href="#business">Business</a><a href="#newsletter">Newsletter</a><a href="#life">Life</a><a href="#contact">Contact</a>
+</nav>
+
 <script>
-document.querySelectorAll('.email-btn').forEach(function(a){
-  a.addEventListener('click',function(){
-    var lbl=a.querySelector('.lbl'); if(!lbl) return;
-    try{ navigator.clipboard.writeText('nasser.halawi@mail.utoronto.ca').then(function(){
-      lbl.textContent='Email copied!'; setTimeout(function(){lbl.textContent='Email me';},2200);
-    }).catch(function(){}); }catch(e){}
-  });
-});
-</script>
-<script>
-(function(){
-  var els=document.querySelectorAll('[data-count]');
-  if(!('IntersectionObserver' in window)) return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  function fmt(el,v){ return (el.dataset.prefix||'')+Math.round(v).toLocaleString('en-US')+(el.dataset.suffix||''); }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return;
-      io.unobserve(e.target);
-      var el=e.target, end=+el.dataset.count, t0=null, dur=1600;
-      function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/dur,1); var ease=1-Math.pow(1-p,3);
-        el.textContent=fmt(el,end*ease); if(p<1) requestAnimationFrame(step); }
-      el.textContent=fmt(el,0); requestAnimationFrame(step);
+{
+  const root = document.documentElement;
+  const secs = ['intro','business','newsletter','life','contact'].map(id => document.getElementById(id));
+  const links = [...document.querySelectorAll('.fnav a')];
+
+  /* floating menu: highlight the section on screen */
+  let now = '', queued = false;
+  function spy(){
+    queued = false;
+    const atEnd = innerHeight + scrollY >= root.scrollHeight - 4;
+    const cur = atEnd ? 'contact' : (secs.filter(x => x.getBoundingClientRect().top <= innerHeight * .3).pop() || secs[0]).id;
+    if (cur === now) return;
+    now = cur;
+    links.forEach(a => {
+      const on = a.hash === '#' + cur;
+      a.classList.toggle('on', on);
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      if (on) a.parentNode.scrollLeft = a.offsetLeft - (a.parentNode.clientWidth - a.offsetWidth) / 2;
     });
-  },{threshold:0.6});
-  els.forEach(function(el){ io.observe(el); });
-})();
+  }
+  const queueSpy = () => { if (!queued) { queued = true; requestAnimationFrame(spy); } };
+  addEventListener('scroll', queueSpy, {passive:true});
+  addEventListener('resize', queueSpy);
+  spy();
+
+  /* section scrolling: one scroll or key press = one section.
+     A section taller than the window scrolls normally until its edge. */
+  let moving = 0, lastT = 0, lastAbs = 0, holdUntil = 0;
+  const guided = matchMedia('(min-width:901px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const jump = y => scrollTo({top:y, behavior:'instant'});
+  function glide(y){
+    const from = scrollY, to = Math.max(0, Math.min(Math.round(y), root.scrollHeight - innerHeight));
+    if (Math.abs(to - from) < 2) return;
+    const t0 = performance.now(), id = ++moving;
+    const step = t => {
+      if (id !== moving) return;
+      const p = Math.max(0, Math.min((t - t0) / 620, 1)), e = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2;
+      jump(from + (to - from) * e);
+      p < 1 ? requestAnimationFrame(step) : (moving = 0, holdUntil = performance.now() + 120);
+    };
+    requestAnimationFrame(step);
+  }
+  /* returns true when we handled the scroll, false to let the browser scroll */
+  function guide(dir, dist, fresh){
+    const list = secs, H = innerHeight;
+    let i = 0; list.forEach((x,n) => { if (x.getBoundingClientRect().top <= 2) i = n; });
+    const b = list[i].getBoundingClientRect(), left = dir > 0 ? b.bottom - H : -b.top;
+    if (b.height > H + 4 && left > 2) {
+      if (dist < left) return false;
+      jump(scrollY + dir * left); holdUntil = performance.now() + 260; return true;
+    }
+    if (!fresh) return true;
+    if (dir < 0 && left > 2) { glide(scrollY - left); return true; }
+    const next = list[i + dir]; if (!next) return true;
+    const n = next.getBoundingClientRect();
+    glide(scrollY + (dir < 0 && n.height > H + 4 ? n.bottom - H : n.top));
+    return true;
+  }
+  addEventListener('wheel', e => {
+    if (!guided.matches || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+    const t = performance.now(), abs = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+    /* a trackpad keeps sending shrinking events after a swipe: those are not a new scroll */
+    const notch = abs >= 80 && abs === lastAbs, fresh = !moving && t > holdUntil && (t - lastT > 140 || notch || abs > lastAbs * 1.5 + 4);
+    lastT = t; lastAbs = abs;
+    if (moving || guide(Math.sign(e.deltaY), abs, fresh)) e.preventDefault();
+  }, {passive:false});
+  addEventListener('keydown', e => {
+    if (!guided.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest?.('input,textarea,select,button,[contenteditable]')) return;
+    const page = innerHeight * .85;
+    const [dir, dist] = e.key === 'ArrowDown' ? [1,40] : e.key === 'ArrowUp' ? [-1,40] : e.key === 'PageDown' ? [1,page] : e.key === 'PageUp' ? [-1,page] : e.key === ' ' ? [e.shiftKey ? -1 : 1, page] : [0,0];
+    if (!dir) { moving = 0; return; }
+    if (moving || guide(dir, dist, !e.repeat || performance.now() > holdUntil + 200)) e.preventDefault();
+  });
+  links.forEach(a => a.addEventListener('click', () => { moving = 0; }));
+
+  /* email buttons copy the address */
+  document.querySelectorAll('.email-btn').forEach(a => a.addEventListener('click', () => {
+    const say = t => a.querySelectorAll('.lbl').forEach(l => { l.textContent = t; });
+    try { navigator.clipboard.writeText('nasser.halawi@mail.utoronto.ca').then(() => { say('Email copied!'); setTimeout(() => say('Email me'), 2200); }, () => {}); } catch(e) {}
+  }));
+
+  /* counting stats */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fmt = (el,v) => (el.dataset.prefix || '') + Math.round(v).toLocaleString('en-US') + (el.dataset.suffix || '');
+    const counter = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      counter.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, dur = 1600; let t0 = null;
+      const step = t => { if (!t0) t0 = t; const p = Math.min((t - t0) / dur, 1); el.textContent = fmt(el, end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+      el.textContent = fmt(el, 0); requestAnimationFrame(step);
+    }), {threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(el => counter.observe(el));
+  }
+}
 </script>
 </body>
 </html>
